@@ -65,12 +65,30 @@ QML_XHR_ALLOW_FILE_READ=1 qml -I dev/mock dev/preview.qml
 QML_XHR_ALLOW_FILE_READ=1 qmltestrunner -import dev/mock -input dev/tests
 ```
 
-## Thanks
+## Credits and licences
 
-reCrossable was written by [sandsmark](https://github.com/sandsmark) for the
-reMarkable 1: this is a port of the [original reCrossable](https://github.com/sandsmark/recrossable)
-to current reMarkable OS, with its crossword generator and letter recognizer.
-Thanks as well to [CWC](http://cwordc.sourceforge.net/) for the crossword
-compiler, the [xd crossword corpus](https://xd.saul.pw/data/) for the clues, and
-[AppLoad](https://github.com/asivery/rm-appload) for making apps like this
-possible on the Paper Pro.
+reCrossable is **[sandsmark](https://github.com/sandsmark)'s
+([Martin T. H. Sandsmark](https://github.com/sandsmark)) [reCrossable](https://github.com/sandsmark/recrossable)**,
+written for the reMarkable 1. This repository carries it on for current
+reMarkable OS; its git history is kept, so `git log` shows who wrote what.
+
+It is free software under the **GNU General Public License, version 2 or
+(at your option) any later version** ([LICENSE](LICENSE)), as the original is.
+
+**Changes.** From November 2026 on, this version was modified for reMarkable
+OS 3.x: the port to AppLoad (QML frontend and backend process), the pen and
+eraser input, difficulty levels with clues from the xd corpus, and the build
+and docs. The git history has every change.
+
+Included, each under its own licence:
+
+| Component | Licence |
+| --- | --- |
+| [CWC](http://cwordc.sourceforge.net/), the crossword compiler in `cwc/`, © Lars Christensen, Mark Longair | GPL-2.0-or-later |
+| [dlib](http://dlib.net/), compiled into the backend | BSL-1.0 ([LICENSES/BSL-1.0-dlib.txt](LICENSES/BSL-1.0-dlib.txt)) |
+| `dnn_introduction_ex.cpp`, dlib's example the letter recognizer was trained with | Public domain |
+| Clues in `wordlists/`, from the [xd crossword corpus](https://xd.saul.pw/data/) | See the xd project |
+
+The licence texts are also installed with the app, in its `LICENSE` and
+`LICENSES/`. Thanks as well to [AppLoad](https://github.com/asivery/rm-appload)
+for making apps like this possible on the Paper Pro.
