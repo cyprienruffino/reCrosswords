@@ -24,6 +24,21 @@ Difficulty is approximated by publication: Easy comes from USA Today and
 Universal, Normal from the LA Times, Newsday and CrosSynergy, Hard from the New
 York Times and the Wall Street Journal.
 
+## With reNix
+
+[reNix](https://github.com/cyprienruffino/reNix) builds and installs it, from
+its `package.nix`. In your config's flake inputs:
+
+```nix
+recrossable = { url = "github:cyprienruffino/recrossable"; flake = false; };
+```
+
+and in its home-manager configuration:
+
+```nix
+remarkable.appload.apps.recrossable.src = inputs.recrossable;
+```
+
 ## Building
 
 The backend is built with CMake. dlib is downloaded and compiled in, unless
