@@ -15,8 +15,19 @@ network built with [dlib](http://dlib.net/); the eraser clears a square.
 
 The tablet needs [xovi](https://github.com/asivery/xovi) and AppLoad.
 
-With [reNix](https://github.com/cyprienruffino/reNix), add the repo to your
-configuration's flake inputs:
+To install the latest release from a PC, with the tablet in developer mode
+and connected over USB (or replace `10.11.99.1` with its address on Wi-Fi):
+
+```sh
+curl -L https://github.com/cyprienruffino/recrossable/releases/latest/download/recrossable-aarch64.tar.gz | ssh root@10.11.99.1 'tar -xzf - -C /home/root/xovi/exthome/appload/'
+```
+
+then tap **Reload** in AppLoad's menu. To update, run it again with the app
+closed. SSH asks for the tablet's password, shown in its settings on the
+*Copyrights and licenses* page.
+
+Or, with [reNix](https://github.com/cyprienruffino/reNix), add the repo to
+your configuration's flake inputs:
 
 ```nix
 recrossable = { url = "github:cyprienruffino/recrossable"; flake = false; };
@@ -27,10 +38,6 @@ and the app to its home-manager configuration:
 ```nix
 remarkable.appload.apps.recrossable.src = inputs.recrossable;
 ```
-
-Otherwise, build it (below) and copy `dist/recrossable` to
-`/home/root/xovi/exthome/appload/recrossable` on the tablet, then tap
-Reload in AppLoad's menu.
 
 ## Word lists
 
