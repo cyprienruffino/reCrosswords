@@ -48,10 +48,10 @@ with CMake; dlib is downloaded and compiled in, unless `DLIB_SOURCE_DIR`
 points to an extracted dlib source tree.
 
 Everything needed is in the dev shell of
-[remarkable-appload-devtools](https://github.com/cyprienruffino/remarkable-appload-devtools):
+[renix-devtools](https://github.com/cyprienruffino/reNix-devtools):
 
 ```sh
-nix develop github:cyprienruffino/remarkable-appload-devtools
+nix develop github:cyprienruffino/reNix-devtools
 ```
 
 For the Paper Pro family:
