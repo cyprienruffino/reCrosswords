@@ -1,20 +1,36 @@
 # reCrossable
 
-Simple crossword game for the reMarkable tablet: write letters in the squares with the pen.
+A crossword game for the reMarkable Paper Pro and Paper Pro Move: write
+the letters in the squares with the pen. An
+[AppLoad](https://github.com/asivery/rm-appload) app.
 
 <img src="docs/screenshot.png" width="320" alt="reCrossable on a reMarkable Paper Pro Move, with POX written in 2 Across">
 
-Uses [CWC](http://cwordc.sourceforge.net/) for generating crosswords, and a
-simple neural net using [dlib](http://dlib.net/) for recognising characters.
+Each puzzle is generated on the tablet by
+[CWC](http://cwordc.sourceforge.net/), with clues from real newspaper
+crosswords at three difficulties. Letters are read by a small neural
+network built with [dlib](http://dlib.net/); the eraser clears a square.
 
-## Running on the tablet
+## Installing
 
-reCrossable is an [AppLoad](https://github.com/asivery/rm-appload) application,
-for reMarkable OS 3.x with xovi and AppLoad installed. It's made of:
+The tablet needs [xovi](https://github.com/asivery/xovi) and AppLoad.
 
-- `ui/main.qml`: the frontend, loaded by AppLoad inside xochitl
-- `backend/`: the backend process, which generates crosswords and recognizes
-  letters, talking to the frontend over AppLoad's socket
+With [reNix](https://github.com/cyprienruffino/reNix), add the repo to your
+configuration's flake inputs:
+
+```nix
+recrossable = { url = "github:cyprienruffino/recrossable"; flake = false; };
+```
+
+and the app to its home-manager configuration:
+
+```nix
+remarkable.appload.apps.recrossable.src = inputs.recrossable;
+```
+
+Otherwise, build it (below) and copy `dist/recrossable` to
+`/home/root/xovi/exthome/appload/recrossable` on the tablet, then tap
+Reload in AppLoad's menu.
 
 ## Word lists
 
@@ -24,30 +40,18 @@ Difficulty is approximated by publication: Easy comes from USA Today and
 Universal, Normal from the LA Times, Newsday and CrosSynergy, Hard from the New
 York Times and the Wall Street Journal.
 
-## With reNix
-
-[reNix](https://github.com/cyprienruffino/reNix) builds and installs it, from
-its `package.nix`. In your config's flake inputs:
-
-```nix
-recrossable = { url = "github:cyprienruffino/recrossable"; flake = false; };
-```
-
-and in its home-manager configuration:
-
-```nix
-remarkable.appload.apps.recrossable.src = inputs.recrossable;
-```
-
 ## Building
 
-The backend is built with CMake. dlib is downloaded and compiled in, unless
-`DLIB_SOURCE_DIR` points to an extracted dlib source tree.
+The frontend (`ui/main.qml`) is QML, loaded by AppLoad inside xochitl; the
+backend (`backend/`) generates crosswords and reads letters. It's built
+with CMake; dlib is downloaded and compiled in, unless `DLIB_SOURCE_DIR`
+points to an extracted dlib source tree.
 
-Everything needed is in the [nix-remarkable-sdk](https://github.com/cyprienruffino/nix-remarkable-sdk) dev shell:
+Everything needed is in the dev shell of
+[remarkable-tools](https://github.com/cyprienruffino/remarkable-tools):
 
 ```sh
-nix develop github:cyprienruffino/nix-remarkable-sdk
+nix develop github:cyprienruffino/remarkable-tools
 ```
 
 For the Paper Pro family:
