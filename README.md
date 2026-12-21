@@ -47,11 +47,11 @@ backend (`backend/`) generates crosswords and reads letters. It's built
 with CMake; dlib is downloaded and compiled in, unless `DLIB_SOURCE_DIR`
 points to an extracted dlib source tree.
 
-Everything needed is in the dev shell of
-[renix-devtools](https://github.com/cyprienruffino/reNix-devtools):
+Everything needed is in its dev shell, from
+[reNix-devtools](https://github.com/cyprienruffino/reNix-devtools):
 
 ```sh
-nix develop github:cyprienruffino/reNix-devtools
+nix develop
 ```
 
 For the Paper Pro family:
