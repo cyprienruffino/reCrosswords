@@ -106,7 +106,7 @@ Rectangle {
     AppLoad {
         id: backend
         objectName: "backend"
-        applicationID: "recrossable"
+        applicationID: "recrosswords"
         onMessageReceived: (type, contents) => {
             switch (type) {
             case root.msgReady:

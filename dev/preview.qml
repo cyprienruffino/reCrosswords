@@ -8,7 +8,7 @@ Window {
     width: 954
     height: 1696
     visible: true
-    title: "reCrossable preview"
+    title: "reCrosswords preview"
 
     Loader {
         id: app

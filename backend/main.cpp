@@ -1,4 +1,4 @@
-// AppLoad backend for reCrossable: generates crosswords and recognizes
+// AppLoad backend for reCrosswords: generates crosswords and recognizes
 // handwritten letters, talking to the QML frontend over AppLoad's socket.
 
 #include "eraser.h"

@@ -1,4 +1,4 @@
-# reCrossable: crosswords. Its build would download dlib (for the
+# reCrosswords: crosswords. Its build would download dlib (for the
 # handwriting recognition); here dlib comes from Nix, at the same release.
 #
 # For reNix (https://github.com/cyprienruffino/reNix), which calls it with

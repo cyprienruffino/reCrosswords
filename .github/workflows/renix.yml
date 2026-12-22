@@ -15,6 +15,6 @@ jobs:
     uses: cyprienruffino/reNix/.github/workflows/package.yml@master
     with:
       kind: appload
-      name: "recrossable"
-      url: "github:cyprienruffino/recrossable"
+      name: "recrosswords"
+      url: "github:cyprienruffino/reCrosswords"
     secrets: inherit

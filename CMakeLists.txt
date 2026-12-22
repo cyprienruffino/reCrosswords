@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(recrossable LANGUAGES CXX)
+project(recrosswords LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -53,7 +53,7 @@ add_custom_command(
 )
 add_custom_target(resources ALL DEPENDS ${CMAKE_BINARY_DIR}/resources.rcc)
 
-# Installs the AppLoad application directory: cmake --install build --prefix <appload dir>/recrossable
+# Installs the AppLoad application directory: cmake --install build --prefix <appload dir>/recrosswords
 install(TARGETS entry DESTINATION backend)
 install(FILES manifest.json icon.png ${CMAKE_BINARY_DIR}/resources.rcc DESTINATION .)
 install(FILES net.dat DESTINATION data)
