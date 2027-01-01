@@ -336,8 +336,9 @@ void Grid::dump_ascii(std::ostream &os,Answers * an) {
                     int cellnumber = y*w + x;
                     if( an->celltoclue.find(cellnumber) != an->celltoclue.end() ) {
                         int cluenumber = an->celltoclue[cellnumber];
-                        char cluenumberstring[4];
-                        snprintf(cluenumberstring,4,"%-4d",cluenumber);
+                        // A 3-character cell: the number, padded
+                        char cluenumberstring[16];
+                        snprintf(cluenumberstring,sizeof(cluenumberstring),"%-3d",cluenumber);
                         cluenumberstring[3] = 0;
                         os << cluenumberstring << "|";
                     } else
